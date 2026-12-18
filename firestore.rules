@@ -1,0 +1,290 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        (request.auth.token.email_verified == true && request.auth.token.email == 'mphatsokholomana@gmail.com') ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidGroupId(val) {
+      return val is string && val == 'chiperegano_2026_2027';
+    }
+
+    function isValidGroupSettings(data) {
+      return isValidGroupId(data.groupId) &&
+             data.totalMembers is int && data.totalMembers >= 1 && data.totalMembers <= 200 &&
+             data.duration is string && data.duration.size() >= 1 && data.duration.size() <= 40 &&
+             data.monthlyCollection is int && data.monthlyCollection >= 0 &&
+             data.totalPaidOut is int && data.totalPaidOut >= 0 &&
+             data.dueDateRule is string && data.dueDateRule.size() >= 1 && data.dueDateRule.size() <= 300 &&
+             data.groupName is string && data.groupName.size() >= 1 && data.groupName.size() <= 50 &&
+             data.groupSub is string && data.groupSub.size() >= 1 && data.groupSub.size() <= 50 &&
+             data.periodLabel is string && data.periodLabel.size() >= 1 && data.periodLabel.size() <= 60 &&
+             data.fullPeriodText is string && data.fullPeriodText.size() >= 1 && data.fullPeriodText.size() <= 80 &&
+             data.slogan is string && data.slogan.size() >= 1 && data.slogan.size() <= 120 &&
+             data.specialArrangement is string && data.specialArrangement.size() <= 500 &&
+             data.adminEmail is string && data.adminEmail.size() >= 3 && data.adminEmail.size() <= 120 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidAnnouncement(data) {
+      return isValidGroupId(data.groupId) &&
+             data.message is string && data.message.size() <= 500 &&
+             data.active is bool &&
+             data.updatedBy is string && data.updatedBy.size() >= 1 && data.updatedBy.size() <= 128 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidMember(data) {
+      return isValidGroupId(data.groupId) &&
+             data.name is string && data.name.size() >= 1 && data.name.size() <= 60 &&
+             data.standardPayAmount is int && data.standardPayAmount >= 0 &&
+             data.sortOrder is int && data.sortOrder >= 0 && data.sortOrder <= 500 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidPayoutMonth(data) {
+      return isValidGroupId(data.groupId) &&
+             data.monthId is string && data.monthId.size() >= 1 && data.monthId.size() <= 30 &&
+             data.sortOrder is int && data.sortOrder >= 0 && data.sortOrder <= 100 &&
+             data.shortName is string && data.shortName.size() >= 1 && data.shortName.size() <= 10 &&
+             data.label is string && data.label.size() >= 1 && data.label.size() <= 40 &&
+             data.pot is int && data.pot >= 0 &&
+             data.status in ['completed', 'current', 'pending', 'upcoming', 'paid'] &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidContribution(data) {
+      return isValidGroupId(data.groupId) &&
+             data.monthId is string && data.monthId.size() >= 1 && data.monthId.size() <= 30 &&
+             data.sortOrder is int && data.sortOrder >= 0 && data.sortOrder <= 500 &&
+             data.name is string && data.name.size() >= 1 && data.name.size() <= 60 &&
+             data.payAmount is int && data.payAmount >= 0 &&
+             data.receiveAmount is int && data.receiveAmount >= 0 &&
+             data.paid is bool &&
+             data.paidTo is string && data.paidTo.size() >= 1 && data.paidTo.size() <= 60 &&
+             data.through is string && data.through.size() <= 80 &&
+             data.beneficiary is bool &&
+             data.remainingStyle is bool &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidUserPreference(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.displayName is string && data.displayName.size() <= 80 &&
+             data.selectedMemberName is string && data.selectedMemberName.size() <= 60 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    match /group_settings/{settingId} {
+      allow get: if isSignedIn() && isValidId(settingId) && isValidGroupId(existing().groupId);
+      allow list: if isSignedIn() && isValidGroupId(existing().groupId);
+
+      allow create: if isAdmin() &&
+                       isValidId(settingId) &&
+                       incoming().keys().hasAll(['groupId', 'totalMembers', 'duration', 'monthlyCollection', 'totalPaidOut', 'dueDateRule', 'groupName', 'groupSub', 'periodLabel', 'fullPeriodText', 'slogan', 'specialArrangement', 'adminEmail', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['groupId', 'totalMembers', 'duration', 'monthlyCollection', 'totalPaidOut', 'dueDateRule', 'groupName', 'groupSub', 'periodLabel', 'fullPeriodText', 'slogan', 'specialArrangement', 'adminEmail', 'createdAt', 'updatedAt']) &&
+                       isValidGroupSettings(incoming());
+
+      allow update: if isAdmin() &&
+                       isValidId(settingId) &&
+                       incoming().groupId == existing().groupId &&
+                       incoming().createdAt == existing().createdAt &&
+                       isValidGroupSettings(incoming()) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['totalMembers', 'duration', 'monthlyCollection', 'totalPaidOut', 'dueDateRule', 'groupName', 'groupSub', 'periodLabel', 'fullPeriodText', 'slogan', 'specialArrangement', 'adminEmail', 'updatedAt']);
+
+      allow delete: if isAdmin() && isValidId(settingId);
+    }
+
+    match /announcements/{announcementId} {
+      allow get: if isSignedIn() && isValidId(announcementId) && isValidGroupId(existing().groupId);
+      allow list: if isSignedIn() && isValidGroupId(existing().groupId);
+
+      allow create: if isAdmin() &&
+                       isValidId(announcementId) &&
+                       incoming().updatedBy == request.auth.uid &&
+                       incoming().keys().hasAll(['groupId', 'message', 'active', 'updatedBy', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['groupId', 'message', 'active', 'updatedBy', 'createdAt', 'updatedAt']) &&
+                       isValidAnnouncement(incoming());
+
+      allow update: if isAdmin() &&
+                       isValidId(announcementId) &&
+                       incoming().groupId == existing().groupId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().updatedBy == request.auth.uid &&
+                       isValidAnnouncement(incoming()) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['message', 'active', 'updatedBy', 'updatedAt']);
+
+      allow delete: if isAdmin() && isValidId(announcementId);
+    }
+
+    match /members/{memberId} {
+      allow get: if isSignedIn() && isValidId(memberId) && isValidGroupId(existing().groupId);
+      allow list: if isSignedIn() && isValidGroupId(existing().groupId);
+
+      allow create: if isAdmin() &&
+                       isValidId(memberId) &&
+                       incoming().keys().hasAll(['groupId', 'name', 'standardPayAmount', 'sortOrder', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['groupId', 'name', 'standardPayAmount', 'sortOrder', 'createdAt', 'updatedAt']) &&
+                       isValidMember(incoming());
+
+      allow update: if isAdmin() &&
+                       isValidId(memberId) &&
+                       incoming().groupId == existing().groupId &&
+                       incoming().createdAt == existing().createdAt &&
+                       isValidMember(incoming()) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['name', 'standardPayAmount', 'sortOrder', 'updatedAt']);
+
+      allow delete: if isAdmin() && isValidId(memberId);
+    }
+
+    match /payouts/{monthId} {
+      allow get: if isSignedIn() && isValidId(monthId) && isValidGroupId(existing().groupId);
+      allow list: if isSignedIn() && isValidGroupId(existing().groupId);
+
+      allow create: if isAdmin() &&
+                       isValidId(monthId) &&
+                       incoming().monthId == monthId &&
+                       incoming().keys().hasAll(['groupId', 'monthId', 'sortOrder', 'shortName', 'label', 'pot', 'status', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['groupId', 'monthId', 'sortOrder', 'shortName', 'label', 'pot', 'status', 'createdAt', 'updatedAt']) &&
+                       isValidPayoutMonth(incoming());
+
+      allow update: if isAdmin() &&
+                       isValidId(monthId) &&
+                       incoming().groupId == existing().groupId &&
+                       incoming().monthId == existing().monthId &&
+                       incoming().createdAt == existing().createdAt &&
+                       isValidPayoutMonth(incoming()) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['sortOrder', 'shortName', 'label', 'pot', 'status', 'updatedAt']);
+
+      allow delete: if isAdmin() && isValidId(monthId);
+    }
+
+    match /contributions/{contributionId} {
+      allow get: if isSignedIn() && isValidId(contributionId) && isValidGroupId(existing().groupId);
+      allow list: if isSignedIn() && isValidGroupId(existing().groupId);
+
+      allow create: if isAdmin() &&
+                       isValidId(contributionId) &&
+                       incoming().keys().hasAll(['groupId', 'monthId', 'sortOrder', 'name', 'payAmount', 'receiveAmount', 'paid', 'paidTo', 'through', 'beneficiary', 'remainingStyle', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['groupId', 'monthId', 'sortOrder', 'name', 'payAmount', 'receiveAmount', 'paid', 'paidTo', 'through', 'beneficiary', 'remainingStyle', 'createdAt', 'updatedAt']) &&
+                       isValidContribution(incoming());
+
+      allow update: if isAdmin() &&
+                       isValidId(contributionId) &&
+                       incoming().groupId == existing().groupId &&
+                       incoming().monthId == existing().monthId &&
+                       incoming().createdAt == existing().createdAt &&
+                       isValidContribution(incoming()) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['sortOrder', 'name', 'payAmount', 'receiveAmount', 'paid', 'paidTo', 'through', 'beneficiary', 'remainingStyle', 'updatedAt']);
+
+      allow delete: if isAdmin() && isValidId(contributionId);
+    }
+
+    match /users/{userId} {
+      allow get, list: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+
+      allow create: if isSignedIn() &&
+                       isValidId(userId) &&
+                       request.auth.uid == userId &&
+                       incoming().keys().hasAll(['userId', 'displayName', 'selectedMemberName', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'displayName', 'selectedMemberName', 'createdAt', 'updatedAt']) &&
+                       isValidUserPreference(incoming(), userId);
+
+      allow update: if isSignedIn() &&
+                       isValidId(userId) &&
+                       request.auth.uid == userId &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       isValidUserPreference(incoming(), userId) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'selectedMemberName', 'updatedAt']);
+
+      allow delete: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+    }
+
+    match /admins/{adminUid} {
+      allow get: if isSignedIn() && request.auth.uid == adminUid;
+      allow list, write: if false;
+    }
+
+    function isValidChipereganoSummary(data) {
+      return isValidGroupId(data.groupId) &&
+             data.totalCollected is int && data.totalCollected >= 0 &&
+             data.totalExpected is int && data.totalExpected >= 0 &&
+             data.completedRounds is int && data.completedRounds >= 0 &&
+             data.totalRounds is int && data.totalRounds >= 0 &&
+             data.currentRoundLabel is string && data.currentRoundLabel.size() <= 60 &&
+             data.nextBeneficiaries is string && data.nextBeneficiaries.size() <= 300 &&
+             data.receivedBeneficiaries is string && data.receivedBeneficiaries.size() <= 500 &&
+             data.waitingBeneficiaries is string && data.waitingBeneficiaries.size() <= 500 &&
+             data.generatedAt is timestamp && data.generatedAt <= request.time;
+    }
+
+    function isValidChipereganoMonthReport(data) {
+      return isValidGroupId(data.groupId) &&
+             data.monthId is string && data.monthId.size() >= 1 && data.monthId.size() <= 30 &&
+             data.label is string && data.label.size() >= 1 && data.label.size() <= 60 &&
+             data.status is string && data.status.size() >= 1 && data.status.size() <= 30 &&
+             data.pot is int && data.pot >= 0 &&
+             data.totalExpected is int && data.totalExpected >= 0 &&
+             data.totalReceived is int && data.totalReceived >= 0 &&
+             data.totalOutstanding is int && data.totalOutstanding >= 0 &&
+             data.paidCount is int && data.paidCount >= 0 &&
+             data.unpaidCount is int && data.unpaidCount >= 0 &&
+             data.pct is int && data.pct >= 0 && data.pct <= 100 &&
+             data.beneficiariesSummary is string && data.beneficiariesSummary.size() <= 500 &&
+             data.reportText is string && data.reportText.size() <= 5000 &&
+             data.generatedAt is timestamp && data.generatedAt <= request.time;
+    }
+
+    match /chiperegano/{docId} {
+      allow get, list: if isSignedIn() && isValidId(docId) && isValidGroupId(existing().groupId);
+      allow create, update: if isAdmin() &&
+                               isValidId(docId) &&
+                               incoming().keys().hasAll(['groupId', 'totalCollected', 'totalExpected', 'completedRounds', 'totalRounds', 'currentRoundLabel', 'nextBeneficiaries', 'receivedBeneficiaries', 'waitingBeneficiaries', 'generatedAt']) &&
+                               incoming().keys().hasOnly(['groupId', 'totalCollected', 'totalExpected', 'completedRounds', 'totalRounds', 'currentRoundLabel', 'nextBeneficiaries', 'receivedBeneficiaries', 'waitingBeneficiaries', 'generatedAt']) &&
+                               isValidChipereganoSummary(incoming());
+      allow delete: if isAdmin() && isValidId(docId);
+    }
+
+    match /chiperegano_months/{monthId} {
+      allow get, list: if isSignedIn() && isValidId(monthId) && isValidGroupId(existing().groupId);
+      allow create, update: if isAdmin() &&
+                               isValidId(monthId) &&
+                               incoming().monthId == monthId &&
+                               incoming().keys().hasAll(['groupId', 'monthId', 'label', 'status', 'pot', 'totalExpected', 'totalReceived', 'totalOutstanding', 'paidCount', 'unpaidCount', 'pct', 'beneficiariesSummary', 'reportText', 'generatedAt']) &&
+                               incoming().keys().hasOnly(['groupId', 'monthId', 'label', 'status', 'pot', 'totalExpected', 'totalReceived', 'totalOutstanding', 'paidCount', 'unpaidCount', 'pct', 'beneficiariesSummary', 'reportText', 'generatedAt']) &&
+                               isValidChipereganoMonthReport(incoming());
+      allow delete: if isAdmin() && isValidId(monthId);
+    }
+  }
+}

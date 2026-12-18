@@ -1,0 +1,240 @@
+{
+  "entities": {
+    "GroupSettings": {
+      "title": "GroupSettings",
+      "description": "Global cycle configuration and rules for Chiperegano Group.",
+      "type": "object",
+      "properties": {
+        "groupId": { "type": "string", "description": "Shared group identifier (chiperegano_2026_2027)." },
+        "totalMembers": { "type": "integer", "description": "Total active members." },
+        "duration": { "type": "string", "description": "Cycle duration label." },
+        "monthlyCollection": { "type": "integer", "description": "Monthly pot total in Kwacha." },
+        "totalPaidOut": { "type": "integer", "description": "Total cycle payout target in Kwacha." },
+        "dueDateRule": { "type": "string", "description": "Monthly contribution due date rule." },
+        "groupName": { "type": "string", "description": "Group display name." },
+        "groupSub": { "type": "string", "description": "Group subtitle." },
+        "periodLabel": { "type": "string", "description": "Short cycle period label." },
+        "fullPeriodText": { "type": "string", "description": "Full cycle period text." },
+        "slogan": { "type": "string", "description": "Group slogan." },
+        "specialArrangement": { "type": "string", "description": "Special arrangement note." },
+        "adminEmail": { "type": "string", "description": "Admin email address." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update (FieldValue.serverTimestamp())." }
+      },
+      "required": [
+        "groupId",
+        "totalMembers",
+        "duration",
+        "monthlyCollection",
+        "totalPaidOut",
+        "dueDateRule",
+        "groupName",
+        "groupSub",
+        "periodLabel",
+        "fullPeriodText",
+        "slogan",
+        "specialArrangement",
+        "adminEmail",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Group announcement banner visible to all authenticated members.",
+      "type": "object",
+      "properties": {
+        "groupId": { "type": "string", "description": "Shared group identifier (chiperegano_2026_2027)." },
+        "message": { "type": "string", "description": "Announcement text." },
+        "active": { "type": "boolean", "description": "Whether announcement is active." },
+        "updatedBy": { "type": "string", "description": "Admin UID that updated the announcement." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update (FieldValue.serverTimestamp())." }
+      },
+      "required": ["groupId", "message", "active", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "Member": {
+      "title": "Member",
+      "description": "Registered member roster entry for Chiperegano Group.",
+      "type": "object",
+      "properties": {
+        "groupId": { "type": "string", "description": "Shared group identifier (chiperegano_2026_2027)." },
+        "name": { "type": "string", "description": "Member display name." },
+        "standardPayAmount": { "type": "integer", "description": "Standard monthly contribution in Kwacha." },
+        "sortOrder": { "type": "integer", "description": "Display order index." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update (FieldValue.serverTimestamp())." }
+      },
+      "required": ["groupId", "name", "standardPayAmount", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "PayoutMonth": {
+      "title": "PayoutMonth",
+      "description": "Monthly payout cycle entry (november..march).",
+      "type": "object",
+      "properties": {
+        "groupId": { "type": "string", "description": "Shared group identifier (chiperegano_2026_2027)." },
+        "monthId": { "type": "string", "description": "Month identifier key." },
+        "sortOrder": { "type": "integer", "description": "Month order 0..4." },
+        "shortName": { "type": "string", "description": "3-letter month code." },
+        "label": { "type": "string", "description": "Full month and year label." },
+        "pot": { "type": "integer", "description": "Monthly pot amount in Kwacha." },
+        "status": {
+          "type": "string",
+          "enum": ["completed", "current", "pending", "upcoming", "paid"],
+          "description": "Monthly payout status."
+        },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update (FieldValue.serverTimestamp())." }
+      },
+      "required": ["groupId", "monthId", "sortOrder", "shortName", "label", "pot", "status", "createdAt", "updatedAt"]
+    },
+    "Contribution": {
+      "title": "Contribution",
+      "description": "Member contribution and beneficiary allocation record for a cycle month.",
+      "type": "object",
+      "properties": {
+        "groupId": { "type": "string", "description": "Shared group identifier (chiperegano_2026_2027)." },
+        "monthId": { "type": "string", "description": "Parent payout month ID." },
+        "sortOrder": { "type": "integer", "description": "Display order within month." },
+        "name": { "type": "string", "description": "Member name." },
+        "payAmount": { "type": "integer", "description": "Contribution amount in Kwacha." },
+        "receiveAmount": { "type": "integer", "description": "Beneficiary payout allocation in Kwacha." },
+        "paid": { "type": "boolean", "description": "Whether member has paid this month." },
+        "paidTo": { "type": "string", "description": "Recipient beneficiary or Own Contribution." },
+        "through": { "type": "string", "description": "Optional intermediary note." },
+        "beneficiary": { "type": "boolean", "description": "Whether member receives payout this month." },
+        "remainingStyle": { "type": "boolean", "description": "Legacy remaining phrasing flag for November." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update (FieldValue.serverTimestamp())." }
+      },
+      "required": [
+        "groupId",
+        "monthId",
+        "sortOrder",
+        "name",
+        "payAmount",
+        "receiveAmount",
+        "paid",
+        "paidTo",
+        "through",
+        "beneficiary",
+        "remainingStyle",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPreference": {
+      "title": "UserPreference",
+      "description": "Per-user member selection preference.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Authenticated user UID." },
+        "displayName": { "type": "string", "description": "User Google display name." },
+        "selectedMemberName": { "type": "string", "description": "Selected group member name for highlighting." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "displayName", "selectedMemberName", "createdAt", "updatedAt"]
+    },
+    "ChipereganoSummary": {
+      "title": "ChipereganoSummary",
+      "description": "Auto-generated cycle summary report synced by Admin updates.",
+      "type": "object",
+      "properties": {
+        "groupId": { "type": "string", "description": "Shared group identifier (chiperegano_2026_2027)." },
+        "totalCollected": { "type": "integer", "description": "Total Kwacha collected across the cycle." },
+        "totalExpected": { "type": "integer", "description": "Total Kwacha expected across the cycle." },
+        "completedRounds": { "type": "integer", "description": "Completed payout rounds." },
+        "totalRounds": { "type": "integer", "description": "Total payout rounds." },
+        "currentRoundLabel": { "type": "string", "description": "Active round month label." },
+        "nextBeneficiaries": { "type": "string", "description": "Who receives next." },
+        "receivedBeneficiaries": { "type": "string", "description": "Who already received payouts." },
+        "waitingBeneficiaries": { "type": "string", "description": "Who is still waiting." },
+        "generatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of generation." }
+      },
+      "required": [
+        "groupId",
+        "totalCollected",
+        "totalExpected",
+        "completedRounds",
+        "totalRounds",
+        "currentRoundLabel",
+        "nextBeneficiaries",
+        "receivedBeneficiaries",
+        "waitingBeneficiaries",
+        "generatedAt"
+      ]
+    },
+    "ChipereganoMonthReport": {
+      "title": "ChipereganoMonthReport",
+      "description": "Auto-generated monthly report snapshot for each round.",
+      "type": "object",
+      "properties": {
+        "groupId": { "type": "string", "description": "Shared group identifier (chiperegano_2026_2027)." },
+        "monthId": { "type": "string", "description": "Month identifier key." },
+        "label": { "type": "string", "description": "Month label." },
+        "status": { "type": "string", "description": "Month status." },
+        "pot": { "type": "integer", "description": "Pot amount in Kwacha." },
+        "totalExpected": { "type": "integer", "description": "Expected collection." },
+        "totalReceived": { "type": "integer", "description": "Collected amount." },
+        "totalOutstanding": { "type": "integer", "description": "Outstanding amount." },
+        "paidCount": { "type": "integer", "description": "Number of paid members." },
+        "unpaidCount": { "type": "integer", "description": "Number of unpaid members." },
+        "pct": { "type": "integer", "description": "Percentage collected." },
+        "beneficiariesSummary": { "type": "string", "description": "Summary of month recipients." },
+        "reportText": { "type": "string", "description": "Formatted auto-generated report text." },
+        "generatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of generation." }
+      },
+      "required": [
+        "groupId",
+        "monthId",
+        "label",
+        "status",
+        "pot",
+        "totalExpected",
+        "totalReceived",
+        "totalOutstanding",
+        "paidCount",
+        "unpaidCount",
+        "pct",
+        "beneficiariesSummary",
+        "reportText",
+        "generatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/group_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/GroupSettings" },
+      "description": "Stores Chiperegano group cycle settings."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Stores Chiperegano group announcements."
+    },
+    "/members/{memberId}": {
+      "schema": { "$ref": "#/entities/Member" },
+      "description": "Stores Chiperegano group members."
+    },
+    "/payouts/{monthId}": {
+      "schema": { "$ref": "#/entities/PayoutMonth" },
+      "description": "Stores monthly payout cycle metadata and statuses."
+    },
+    "/contributions/{contributionId}": {
+      "schema": { "$ref": "#/entities/Contribution" },
+      "description": "Stores member contributions and allocations per month."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPreference" },
+      "description": "Stores per-user selected member view preference."
+    },
+    "/chiperegano/{docId}": {
+      "schema": { "$ref": "#/entities/ChipereganoSummary" },
+      "description": "Stores auto-generated overall cycle report summaries."
+    },
+    "/chiperegano_months/{monthId}": {
+      "schema": { "$ref": "#/entities/ChipereganoMonthReport" },
+      "description": "Stores auto-generated monthly report documents."
+    }
+  }
+}

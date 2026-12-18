@@ -1,0 +1,6 @@
+{
+  "name": "Chiperegano",
+  "description": "Group contribution and rotational payout tracker for Chiperegano Group with live Firestore sync, monthly reports, and admin management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

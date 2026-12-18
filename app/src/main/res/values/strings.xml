@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">Chiperegano</string>
+    <string name="brand_header_title">CHIPEREGANO GROUP</string>
+    <string name="marquee_motto">TOGETHER WE CONTRIBUTE  •  TOGETHER WE ACHIEVE  •  TOGETHER WE CONTRIBUTE  •  TOGETHER WE ACHIEVE  •</string>
+    <string name="action_share">Share</string>
+    <string name="action_member">Member</string>
+    <string name="action_sign_out">Sign Out</string>
+    <string name="storage_badge_live">Live Cloud Sync</string>
+    <string name="rule_title">Monthly Contribution Rule</string>
+    <string name="announcement_title">Group Announcement</string>
+    <string name="payout_schedule_title">Payout Schedule</string>
+    <string name="payout_schedule_hint">Tap any month to view full Monthly Report</string>
+    <string name="payout_progress_title">Payout Progress So Far</string>
+    <string name="back_to_home">Back to Home</string>
+    <string name="copy_report">Copy Report</string>
+    <string name="share_report">Share Report</string>
+</resources>

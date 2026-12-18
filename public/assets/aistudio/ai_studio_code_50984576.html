@@ -1,0 +1,2156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>CHIPEREGANO GROUP | NOV 2026 - MAR 2027</title>
+  <style>
+    :root {
+      --navy: #0A2A5E;
+      --navy-dark: #071E45;
+      --navy-card: #0D3370;
+      --gold: #F2B705;
+      --gold-soft: #E9A93B;
+      --teal: #0E7A5F;
+      --teal-bright: #16A37E;
+      --teal-light: #E6F6F1;
+      --white: #FFFFFF;
+      --text-muted: #C5D3EA;
+      --border-gold: rgba(233, 169, 59, 0.55);
+      --danger: #D94343;
+      --shadow: 0 10px 28px rgba(4, 15, 38, 0.45);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--navy);
+      background-image: radial-gradient(circle at 50% 0%, #123E85 0%, #0A2A5E 48%, #061A3D 100%);
+      color: var(--white);
+      min-height: 100vh;
+      line-height: 1.45;
+      padding-bottom: 48px;
+    }
+
+    /* Top Action Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 30, 69, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(233, 169, 59, 0.3);
+      padding: 10px 14px;
+    }
+
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      letter-spacing: 0.6px;
+      color: var(--gold);
+      cursor: pointer;
+    }
+
+    .brand-mini-k {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--navy-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .sync-pill.is-live {
+      background: rgba(23, 178, 106, 0.16);
+      color: #7CF2B9;
+      border-color: rgba(23, 178, 106, 0.5);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Marquee Strip */
+    .marquee-bar {
+      background: linear-gradient(90deg, #071E45, #0E3574, #071E45);
+      border-bottom: 1px solid rgba(242, 183, 5, 0.35);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 7px 0;
+    }
+
+    .marquee-track {
+      display: inline-block;
+      padding-left: 100%;
+      animation: chip-marquee 22s linear infinite;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    @keyframes chip-marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+      text-decoration: none;
+      min-height: 38px;
+      white-space: nowrap;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-soft)); color: var(--navy-dark); }
+    .btn-outline { background: rgba(255, 255, 255, 0.08); color: var(--white); border: 1px solid rgba(233, 169, 59, 0.45); }
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.14); }
+    .btn-teal { background: var(--teal); color: var(--white); border: 1px solid var(--teal-bright); }
+    .btn-danger { background: var(--danger); color: var(--white); }
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; min-height: 32px; border-radius: 8px; }
+
+    /* Container */
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px 14px 24px;
+    }
+
+    /* Poster Logo Header */
+    .hero-wrapper {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+
+    .logo-circle-card {
+      width: 100%;
+      max-width: 390px;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 42%, #11397A 0%, #0A2A5E 75%);
+      border: 5px solid var(--gold-soft);
+      box-shadow: 0 0 0 4px var(--navy-dark), 0 0 0 6px var(--gold), 0 18px 40px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px 22px;
+      position: relative;
+    }
+
+    .logo-title {
+      font-size: clamp(1.35rem, 5.2vw, 1.85rem);
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: var(--white);
+      line-height: 1.1;
+    }
+
+    .logo-subtitle {
+      font-size: clamp(0.85rem, 3vw, 1.05rem);
+      font-weight: 800;
+      letter-spacing: 7px;
+      color: var(--gold-soft);
+      margin-top: 4px;
+      padding-left: 7px;
+    }
+
+    .logo-emblem {
+      width: clamp(112px, 32vw, 145px);
+      height: clamp(112px, 32vw, 145px);
+      margin: 10px 0;
+      flex-shrink: 0;
+    }
+
+    .logo-period-pill {
+      background: linear-gradient(135deg, var(--gold), var(--gold-soft));
+      color: var(--navy-dark);
+      font-weight: 900;
+      font-size: clamp(0.76rem, 2.7vw, 0.92rem);
+      letter-spacing: 1px;
+      padding: 6px 20px;
+      border-radius: 999px;
+      margin-top: 2px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
+    }
+
+    .logo-slogan {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: clamp(1.02rem, 3.6vw, 1.28rem);
+      color: var(--gold);
+      margin-top: 10px;
+      padding-bottom: 5px;
+      border-bottom: 2px solid var(--gold-soft);
+    }
+
+    /* Banners */
+    .notice-banner {
+      background: rgba(242, 183, 5, 0.13);
+      border: 1.5px solid var(--gold-soft);
+      border-radius: 14px;
+      padding: 13px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .notice-icon { font-size: 1.25rem; flex-shrink: 0; line-height: 1.2; }
+    .notice-title { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.8px; font-weight: 800; color: var(--gold); margin-bottom: 2px; }
+    .notice-text { font-size: 0.95rem; color: var(--white); font-weight: 500; }
+
+    .announcement-banner {
+      background: linear-gradient(135deg, rgba(14, 122, 95, 0.35), rgba(10, 42, 94, 0.9));
+      border: 1.5px solid var(--teal-bright);
+      border-radius: 14px;
+      padding: 13px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    /* Summary Grid */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 720px) {
+      .summary-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .summary-card {
+      background: var(--navy-card);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 14px 15px;
+      box-shadow: var(--shadow);
+    }
+
+    .summary-label { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.7px; color: var(--text-muted); font-weight: 700; margin-bottom: 4px; }
+    .summary-value { font-size: clamp(1.18rem, 3.8vw, 1.5rem); font-weight: 900; color: var(--gold); line-height: 1.15; }
+    .summary-sub { font-size: 0.75rem; color: var(--text-muted); margin-top: 3px; }
+
+    /* Progress Card */
+    .progress-card {
+      background: var(--navy-card);
+      border: 1.5px solid var(--border-gold);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .progress-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .progress-title { font-size: 0.9rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: var(--white); }
+    .progress-stats { font-size: 0.92rem; font-weight: 800; color: var(--gold); }
+    .progress-track { width: 100%; height: 14px; background: rgba(255, 255, 255, 0.12); border-radius: 999px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.14); }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--teal-bright), var(--gold)); border-radius: 999px; transition: width 0.4s ease; }
+    .progress-meta { margin-top: 8px; font-size: 0.82rem; color: var(--text-muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+
+    /* Section Header */
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 8px 0 14px;
+    }
+
+    .section-heading h2 { font-size: 1.12rem; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase; color: var(--gold); }
+    .section-heading span { font-size: 0.82rem; color: var(--text-muted); }
+
+    /* Schedule Cards */
+    .schedule-list { display: flex; flex-direction: column; gap: 14px; }
+
+    .month-card {
+      background: var(--navy-card);
+      border: 2px solid var(--border-gold);
+      border-radius: var(--radius);
+      padding: 15px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .month-card.is-clickable { cursor: pointer; }
+    .month-card.is-clickable:hover { transform: translateY(-2px); border-color: var(--gold); }
+
+    .month-card.is-current {
+      background: linear-gradient(145deg, #0E7A5F 0%, #095844 100%);
+      border: 2.5px solid #41E0B2;
+      box-shadow: 0 10px 30px rgba(14, 122, 95, 0.45);
+    }
+
+    .month-card.is-completed { border-color: #2FD18D; }
+
+    .month-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .month-title-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .month-tag { background: var(--gold-soft); color: var(--navy-dark); font-weight: 900; font-size: 0.92rem; padding: 6px 12px; border-radius: 10px; letter-spacing: 0.8px; min-width: 56px; text-align: center; }
+    .month-card.is-current .month-tag { background: var(--white); color: var(--teal); }
+    .month-name { font-size: 1.08rem; font-weight: 800; color: var(--white); }
+    .month-pot { font-size: 0.84rem; color: var(--gold); font-weight: 700; }
+    .month-card.is-current .month-pot { color: #D5FFF0; }
+
+    .month-card-footer {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .badge-completed { background: #17B26A; color: #FFFFFF; box-shadow: 0 2px 8px rgba(23, 178, 106, 0.4); }
+    .badge-current { background: var(--gold); color: var(--navy-dark); box-shadow: 0 2px 8px rgba(242, 183, 5, 0.4); }
+    .badge-pending { background: rgba(242, 183, 5, 0.22); color: var(--gold); border: 1px solid var(--gold-soft); }
+    .badge-upcoming { background: rgba(255, 255, 255, 0.12); color: var(--text-muted); border: 1px solid rgba(255, 255, 255, 0.2); }
+
+    /* Member Boxes inside Month Card */
+    .members-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 640px) { .members-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .member-box {
+      background: rgba(7, 30, 69, 0.65);
+      border: 1.5px solid rgba(233, 169, 59, 0.45);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .month-card.is-current .member-box { background: rgba(6, 62, 48, 0.55); border-color: rgba(153, 246, 220, 0.5); }
+    .member-left { min-width: 0; }
+    .member-name { font-size: 1.04rem; font-weight: 800; color: var(--white); word-break: break-word; }
+    .member-pays { font-size: 0.82rem; color: var(--text-muted); margin-top: 2px; font-weight: 600; }
+    .month-card.is-current .member-pays { color: #D2F6EA; }
+    .member-right { text-align: right; flex-shrink: 0; }
+    .receives-label { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.8px; color: var(--text-muted); text-transform: uppercase; }
+    .month-card.is-current .receives-label { color: #C7F9E8; }
+    .receives-amount { font-size: 1.16rem; font-weight: 900; color: var(--gold); line-height: 1.15; }
+    .month-card.is-current .receives-amount { color: var(--white); }
+
+    /* Special Arrangement Banner */
+    .special-banner {
+      margin-top: 18px;
+      background: rgba(14, 122, 95, 0.25);
+      border: 1.5px solid var(--teal-bright);
+      border-radius: 14px;
+      padding: 14px 16px;
+      color: #E3FFF6;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .special-banner strong { color: var(--gold); }
+
+    /* MONTHLY REPORT VIEW */
+    .report-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .month-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .month-tab {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+      border: 1px solid rgba(233, 169, 59, 0.4);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .month-tab.active {
+      background: var(--gold);
+      color: var(--navy-dark);
+      border-color: var(--gold);
+    }
+
+    .report-card {
+      background: var(--navy-card);
+      border: 2px solid var(--gold-soft);
+      border-radius: var(--radius);
+      padding: 20px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .report-header-title {
+      font-size: clamp(1.08rem, 4vw, 1.38rem);
+      font-weight: 900;
+      color: var(--gold);
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      padding-bottom: 12px;
+      border-bottom: 2px solid rgba(233, 169, 59, 0.45);
+      margin-bottom: 18px;
+    }
+
+    .report-section {
+      margin-bottom: 20px;
+      padding: 14px;
+      background: rgba(7, 30, 69, 0.62);
+      border: 1px solid rgba(233, 169, 59, 0.35);
+      border-radius: 12px;
+    }
+
+    .report-section:last-child { margin-bottom: 0; }
+
+    .report-section-title {
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 10px;
+    }
+
+    .report-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.93rem;
+      color: var(--white);
+    }
+
+    .report-list li {
+      padding: 6px 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 8px;
+      border-left: 3px solid var(--teal-bright);
+    }
+
+    .report-list.is-unpaid li {
+      border-left-color: var(--gold);
+      background: rgba(242, 183, 5, 0.08);
+    }
+
+    .beneficiary-block {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(233, 169, 59, 0.35);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .beneficiary-block:last-child { margin-bottom: 0; }
+    .beneficiary-name { font-size: 0.98rem; font-weight: 900; color: var(--gold); letter-spacing: 0.7px; margin-bottom: 5px; }
+    .beneficiary-line { font-size: 0.9rem; color: var(--white); line-height: 1.6; }
+    .overall-summary-line { font-size: 0.93rem; line-height: 1.7; color: var(--white); }
+    .report-progress-wrap { margin: 12px 0; }
+
+    /* Admin Mode Styles */
+    .admin-bar {
+      background: linear-gradient(135deg, #133F87, #0D2B5E);
+      border: 2px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .admin-bar-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    .admin-badge { display: inline-flex; align-items: center; gap: 7px; background: var(--gold); color: var(--navy-dark); padding: 5px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.7px; }
+    .admin-controls-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .admin-panel {
+      background: rgba(7, 30, 69, 0.85);
+      border: 1.5px solid var(--border-gold);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .admin-panel h3 { font-size: 0.95rem; font-weight: 800; color: var(--gold); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 12px; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 640px) {
+      .form-grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .form-grid-4 { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); }
+
+    .input, .select, .textarea {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid rgba(233, 169, 59, 0.45);
+      border-radius: 9px;
+      color: var(--white);
+      padding: 9px 11px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--gold); background: rgba(255, 255, 255, 0.13); }
+    .select option { background: var(--navy-dark); color: var(--white); }
+    .textarea { resize: vertical; min-height: 68px; }
+
+    .month-admin-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: flex-end;
+      margin-bottom: 12px;
+      background: rgba(0, 0, 0, 0.18);
+      padding: 10px;
+      border-radius: 10px;
+    }
+
+    .month-admin-bar .field { flex: 1 1 140px; }
+
+    /* Admin Unified Member Row */
+    .contrib-admin-box {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1.5px solid rgba(242, 183, 5, 0.35);
+    }
+
+    .contrib-admin-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .contrib-row {
+      background: rgba(5, 22, 52, 0.82);
+      border: 1px solid rgba(233, 169, 59, 0.35);
+      border-radius: 10px;
+      padding: 11px;
+      margin-bottom: 9px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .contrib-row.is-paid {
+      border-color: rgba(23, 178, 106, 0.65);
+      background: rgba(14, 122, 95, 0.18);
+    }
+
+    @media (min-width: 820px) {
+      .contrib-row {
+        grid-template-columns: 1.15fr 1fr 1.15fr 0.95fr 0.85fr 1.15fr auto;
+        align-items: end;
+      }
+    }
+
+    .contrib-check-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      user-select: none;
+      padding-bottom: 6px;
+    }
+
+    .contrib-check-label input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      accent-color: #17B26A;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 14, 34, 0.82);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--navy-card);
+      border: 2px solid var(--gold);
+      border-radius: 18px;
+      padding: 22px 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-title { font-size: 1.15rem; font-weight: 800; color: var(--gold); margin-bottom: 6px; }
+    .modal-desc { font-size: 0.86rem; color: var(--text-muted); margin-bottom: 14px; }
+    .modal-error { color: #FF8C8C; font-size: 0.82rem; font-weight: 700; margin-top: 8px; min-height: 18px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--teal);
+      color: var(--white);
+      border: 1.5px solid #41E0B2;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 120;
+      text-align: center;
+      max-width: 90vw;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .footer { text-align: center; margin-top: 26px; font-size: 0.8rem; color: var(--text-muted); }
+
+    /* Print Styles */
+    @media print {
+      body { background: #FFFFFF !important; color: #0A2A5E !important; padding-bottom: 0; }
+      .topbar, .marquee-bar, .admin-bar, .admin-panel, .no-print, .month-tabs, .report-nav { display: none !important; }
+      .logo-circle-card { background: #0A2A5E !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; max-width: 300px; }
+      .summary-card, .progress-card, .month-card, .notice-banner, .special-banner, .announcement-banner, .report-card, .report-section, .beneficiary-block {
+        background: #FFFFFF !important; color: #0A2A5E !important; border-color: #0A2A5E !important; box-shadow: none !important; break-inside: avoid;
+      }
+      .month-card.is-current { background: #E6F6F1 !important; border-color: #0E7A5F !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .member-box { background: #F4F7FC !important; border-color: #C7D3EA !important; }
+      .summary-value, .receives-amount, .month-pot, .notice-title, .progress-stats, .report-header-title, .report-section-title, .beneficiary-name { color: #0A2A5E !important; }
+      .member-name, .month-name, .notice-text, .progress-title, .special-banner, .report-list li, .beneficiary-line, .overall-summary-line { color: #0A2A5E !important; }
+      .summary-label, .summary-sub, .member-pays, .receives-label, .progress-meta, .footer { color: #415577 !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <div class="brand-mini" id="brandHomeLink" title="Back to Home">
+          <span class="brand-mini-k">K</span>
+          <span>CHIPEREGANO GROUP</span>
+        </div>
+        <span class="sync-pill" id="syncStatusPill">○ Local Cache</span>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="btnShare" title="Share schedule">
+          <span>Share</span>
+        </button>
+        <button type="button" class="btn btn-outline btn-sm" id="btnPrint" title="Print schedule">
+          <span>Print</span>
+        </button>
+        <button type="button" class="btn btn-gold btn-sm" id="btnAdminAuth">
+          <span>Admin Login</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Marquee -->
+  <div class="marquee-bar" aria-label="Group Motto">
+    <div class="marquee-track">
+      TOGETHER WE CONTRIBUTE &bull; TOGETHER WE ACHIEVE &bull; TOGETHER WE CONTRIBUTE &bull; TOGETHER WE ACHIEVE &bull; TOGETHER WE CONTRIBUTE &bull; TOGETHER WE ACHIEVE &bull;
+    </div>
+  </div>
+
+  <main class="container" id="appRoot"></main>
+
+  <!-- Firebase Admin Email + Password Login Modal -->
+  <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-card">
+      <div class="modal-title" id="authModalTitle">Admin Login (Firebase Auth)</div>
+      <p class="modal-desc">Sign in with your Admin Email and Password configured in Firebase Authentication.</p>
+      <div class="form-grid">
+        <div class="field">
+          <label for="authEmail">Admin Email</label>
+          <input type="email" id="authEmail" class="input" autocomplete="email" placeholder="admin@example.com" />
+        </div>
+        <div class="field">
+          <label for="authPassword">Password</label>
+          <input type="password" id="authPassword" class="input" autocomplete="current-password" placeholder="Enter password" />
+        </div>
+      </div>
+      <div class="modal-error" id="authError"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="btnAuthCancel">Cancel</button>
+        <button type="button" class="btn btn-gold btn-sm" id="btnAuthSubmit">Sign In</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script type="module">
+    // =========================================================================
+    // 1. FIREBASE SETUP PLACEHOLDER
+    // =========================================================================
+    // TODO: Paste your Firebase config from Firebase Console > Project Settings > Your apps > Web App
+    const firebaseConfig = {
+      apiKey: "PASTE_YOUR_API_KEY_HERE",
+      authDomain: "PASTE_YOUR_PROJECT.firebaseapp.com",
+      projectId: "PASTE_YOUR_PROJECT_ID",
+      storageBucket: "PASTE_YOUR_PROJECT.appspot.com",
+      messagingSenderId: "PASTE_YOUR_SENDER_ID",
+      appId: "PASTE_YOUR_APP_ID"
+    };
+
+    const STORAGE_KEY = "chiperegano_firebase_cache_v1";
+    const MONTH_IDS = ["november", "december", "january", "february", "march"];
+
+    const MONTH_META = {
+      november: { shortName: "NOV", label: "November 2026" },
+      december: { shortName: "DEC", label: "December 2026" },
+      january:  { shortName: "JAN", label: "January 2027" },
+      february: { shortName: "FEB", label: "February 2027" },
+      march:    { shortName: "MAR", label: "March 2027" }
+    };
+
+    const DEFAULT_MEMBER_NAMES = [
+      "Malizani", "Nazombe", "Chitungu", "Kholomana", "Khawereya",
+      "Sadick", "Alice", "Bakuwo", "Maumbo", "Matewere"
+    ];
+
+    function standardPayAmount(name) {
+      if (name === "Kholomana") return 150000;
+      if (name === "Khawereya") return 50000;
+      return 100000;
+    }
+
+    function buildNovemberMembers() {
+      return [
+        { name: "Malizani",  payAmount: 100000, receiveAmount: 500000, paid: true, paidTo: "Own Contribution", through: "", isBeneficiary: true },
+        { name: "Nazombe",   payAmount: 100000, receiveAmount: 500000, paid: true, paidTo: "Own Contribution", through: "", isBeneficiary: true },
+        { name: "Chitungu",  payAmount: 100000, receiveAmount: 0,      paid: true, paidTo: "Nazombe",          through: "", isBeneficiary: false },
+        { name: "Kholomana", payAmount: 150000, receiveAmount: 0,      paid: true, paidTo: "Nazombe",          through: "", isBeneficiary: false },
+        { name: "Khawereya", payAmount: 50000,  receiveAmount: 0,      paid: true, paidTo: "Nazombe",          through: "", isBeneficiary: false },
+        { name: "Sadick",    payAmount: 100000, receiveAmount: 0,      paid: true, paidTo: "Nazombe",          through: "through Taimu", isBeneficiary: false },
+        { name: "Alice",     payAmount: 100000, receiveAmount: 0,      paid: true, paidTo: "Malizani",         through: "", isBeneficiary: false },
+        { name: "Bakuwo",    payAmount: 100000, receiveAmount: 0,      paid: true, paidTo: "Malizani",         through: "", isBeneficiary: false },
+        { name: "Maumbo",    payAmount: 100000, receiveAmount: 0,      paid: true, paidTo: "Malizani",         through: "", isBeneficiary: false },
+        { name: "Matewere",  payAmount: 100000, receiveAmount: 0,      paid: true, paidTo: "Malizani",         through: "", isBeneficiary: false, isRemainingStyle: true }
+      ];
+    }
+
+    function buildMonthMembers(beneficiaryAllocations) {
+      const primaryBen = Object.keys(beneficiaryAllocations)[0] || "Own Contribution";
+      return DEFAULT_MEMBER_NAMES.map((name) => {
+        const isBen = Object.prototype.hasOwnProperty.call(beneficiaryAllocations, name);
+        return {
+          name,
+          payAmount: standardPayAmount(name),
+          receiveAmount: isBen ? beneficiaryAllocations[name] : 0,
+          paid: false,
+          paidTo: isBen ? "Own Contribution" : primaryBen,
+          through: "",
+          isBeneficiary: isBen
+        };
+      });
+    }
+
+    const DEFAULT_SETTINGS = {
+      totalMembers: 10,
+      duration: "5 months",
+      monthlyCollection: 1000000,
+      totalPaidOut: 5000000,
+      dueDateRule: "Contributions are due 3 days after receiving salary, every month.",
+      announcement: "",
+      groupName: "CHIPEREGANO",
+      groupSub: "GROUP",
+      periodLabel: "NOV 2026 - MAR 2027",
+      fullPeriodText: "November 2026 - March 2027",
+      slogan: "Together We Achieve",
+      specialArrangement: "Special arrangement: Kholomana contributes K150,000 monthly and receives K750,000. Khawereya contributes K50,000 monthly and receives K250,000."
+    };
+
+    const DEFAULT_MONTHS = {
+      november: { month: "november", pot: 1000000, status: "completed", members: buildNovemberMembers() },
+      december: { month: "december", pot: 1000000, status: "pending",   members: buildMonthMembers({ Chitungu: 500000, Bakuwo: 500000 }) },
+      january:  { month: "january",  pot: 1000000, status: "current",   members: buildMonthMembers({ Kholomana: 750000, Khawereya: 250000 }) },
+      february: { month: "february", pot: 1000000, status: "upcoming",  members: buildMonthMembers({ Matewere: 500000, Maumbo: 500000 }) },
+      march:    { month: "march",    pot: 1000000, status: "upcoming",  members: buildMonthMembers({ Sadick: 500000, Alice: 500000 }) }
+    };
+
+    function clone(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function loadCachedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { settings: clone(DEFAULT_SETTINGS), months: clone(DEFAULT_MONTHS) };
+        const parsed = JSON.parse(raw);
+        const settings = Object.assign(clone(DEFAULT_SETTINGS), parsed.settings || {});
+        const months = clone(DEFAULT_MONTHS);
+        if (parsed.months) {
+          MONTH_IDS.forEach((id) => {
+            if (parsed.months[id] && Array.isArray(parsed.months[id].members)) {
+              months[id] = parsed.months[id];
+            }
+          });
+        }
+        return { settings, months };
+      } catch (e) {
+        return { settings: clone(DEFAULT_SETTINGS), months: clone(DEFAULT_MONTHS) };
+      }
+    }
+
+    function saveLocalCache() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    let state = loadCachedState();
+    let activeReportMonthId = null; // null = Home Page, or "november".."march"
+    let previewPublic = false;
+    let toastTimer = null;
+
+    // Firebase runtime handles
+    let firebaseReady = false;
+    let firebaseLive = false;
+    let fbAuth = null;
+    let fbDb = null;
+    let fbFns = null; // { signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, collection, setDoc, updateDoc, onSnapshot, getDoc, getDocs }
+    let currentUser = null;
+
+    function isFirebaseConfigured() {
+      return (
+        firebaseConfig &&
+        firebaseConfig.apiKey &&
+        !firebaseConfig.apiKey.includes("PASTE_YOUR_") &&
+        firebaseConfig.projectId &&
+        !firebaseConfig.projectId.includes("PASTE_YOUR_")
+      );
+    }
+
+    async function initFirebase() {
+      if (!isFirebaseConfigured()) {
+        updateSyncPill(false);
+        updateTopbarAuthBtn();
+        return;
+      }
+
+      try {
+        // Firebase SDK via CDN (firebase-app, firebase-auth, firebase-firestore)
+        const [appMod, authMod, fsMod] = await Promise.all([
+          import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
+          import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js"),
+          import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js")
+        ]);
+
+        const app = appMod.initializeApp(firebaseConfig);
+        fbAuth = authMod.getAuth(app);
+        fbDb = fsMod.getFirestore(app);
+        fbFns = {
+          signInWithEmailAndPassword: authMod.signInWithEmailAndPassword,
+          signOut: authMod.signOut,
+          onAuthStateChanged: authMod.onAuthStateChanged,
+          doc: fsMod.doc,
+          collection: fsMod.collection,
+          setDoc: fsMod.setDoc,
+          updateDoc: fsMod.updateDoc,
+          onSnapshot: fsMod.onSnapshot,
+          getDoc: fsMod.getDoc,
+          getDocs: fsMod.getDocs
+        };
+
+        firebaseReady = true;
+
+        // Auth state listener
+        fbFns.onAuthStateChanged(fbAuth, async (user) => {
+          currentUser = user || null;
+          if (currentUser) {
+            previewPublic = false;
+            await seedFirestoreIfEmpty();
+          }
+          render();
+        });
+
+        // Realtime listener: chiperegano/settings
+        fbFns.onSnapshot(
+          fbFns.doc(fbDb, "chiperegano", "settings"),
+          (snap) => {
+            firebaseLive = true;
+            updateSyncPill(true);
+            if (snap.exists()) {
+              state.settings = Object.assign(clone(DEFAULT_SETTINGS), snap.data());
+              saveLocalCache();
+              if (!isActivelyEditingInput()) render();
+            }
+          },
+          (err) => {
+            console.warn("Settings snapshot error:", err);
+            updateSyncPill(false);
+          }
+        );
+
+        // Realtime listener: chiperegano_months collection
+        fbFns.onSnapshot(
+          fbFns.collection(fbDb, "chiperegano_months"),
+          (querySnap) => {
+            firebaseLive = true;
+            updateSyncPill(true);
+            let updated = false;
+            querySnap.forEach((docSnap) => {
+              const id = docSnap.id;
+              if (MONTH_IDS.includes(id)) {
+                const data = docSnap.data();
+                if (data && Array.isArray(data.members)) {
+                  state.months[id] = {
+                    month: data.month || id,
+                    pot: Number(data.pot) || 0,
+                    status: data.status || "upcoming",
+                    members: data.members
+                  };
+                  updated = true;
+                }
+              }
+            });
+            if (updated) {
+              saveLocalCache();
+              if (!isActivelyEditingInput()) render();
+            }
+          },
+          (err) => {
+            console.warn("Months snapshot error:", err);
+            updateSyncPill(false);
+          }
+        );
+
+        updateTopbarAuthBtn();
+      } catch (err) {
+        console.warn("Firebase offline or failed to load:", err);
+        firebaseReady = false;
+        updateSyncPill(false);
+        updateTopbarAuthBtn();
+      }
+    }
+
+    function isActivelyEditingInput() {
+      if (!currentUser || previewPublic) return false;
+      const active = document.activeElement;
+      if (!active) return false;
+      const tag = active.tagName;
+      return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+    }
+
+    async function seedFirestoreIfEmpty() {
+      if (!firebaseReady || !currentUser) return;
+      try {
+        const settingsRef = fbFns.doc(fbDb, "chiperegano", "settings");
+        const settingsSnap = await fbFns.getDoc(settingsRef);
+        if (!settingsSnap.exists()) {
+          await fbFns.setDoc(settingsRef, state.settings);
+        }
+
+        const monthsSnap = await fbFns.getDocs(fbFns.collection(fbDb, "chiperegano_months"));
+        if (monthsSnap.empty) {
+          await Promise.all(
+            MONTH_IDS.map((id) =>
+              fbFns.setDoc(fbFns.doc(fbDb, "chiperegano_months", id), state.months[id])
+            )
+          );
+          showToast("Initialized Firestore database with Chiperegano data!");
+        }
+      } catch (e) {
+        console.warn("Seed check skipped:", e);
+      }
+    }
+
+    async function saveAllToFirestore(monthIdOnly = null) {
+      saveLocalCache();
+
+      if (!firebaseReady || !currentUser) {
+        showToast("Saved locally (connect Firebase to sync all phones).");
+        return;
+      }
+
+      try {
+        const writes = [];
+        if (!monthIdOnly) {
+          writes.push(fbFns.setDoc(fbFns.doc(fbDb, "chiperegano", "settings"), state.settings));
+          MONTH_IDS.forEach((id) => {
+            writes.push(fbFns.setDoc(fbFns.doc(fbDb, "chiperegano_months", id), state.months[id]));
+          });
+        } else {
+          writes.push(fbFns.setDoc(fbFns.doc(fbDb, "chiperegano_months", monthIdOnly), state.months[monthIdOnly]));
+        }
+
+        await Promise.all(writes);
+        showToast("Saved & synced live to all phones!");
+      } catch (err) {
+        console.error("Firestore save error:", err);
+        showToast("Firestore error: " + (err.message || "Check permissions."));
+      }
+    }
+
+    async function updateMonthStatusFirestore(monthId, newStatus) {
+      state.months[monthId].status = newStatus;
+      saveLocalCache();
+      render();
+
+      if (firebaseReady && currentUser) {
+        try {
+          const ref = fbFns.doc(fbDb, "chiperegano_months", monthId);
+          const snap = await fbFns.getDoc(ref);
+          if (snap.exists()) {
+            await fbFns.updateDoc(ref, { status: newStatus });
+          } else {
+            await fbFns.setDoc(ref, state.months[monthId]);
+          }
+          showToast(`${MONTH_META[monthId].label} status synced live!`);
+        } catch (err) {
+          showToast("Firestore update error: " + (err.message || "Permission denied"));
+        }
+      } else {
+        showToast(`${MONTH_META[monthId].label} updated locally.`);
+      }
+    }
+
+    // Helpers
+    function escapeHtml(val) {
+      return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatK(val) {
+      const num = Number(val);
+      if (isNaN(num)) return "K0";
+      return "K" + Math.round(num).toLocaleString("en-US");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
+    }
+
+    function updateSyncPill(isLive) {
+      const pill = document.getElementById("syncStatusPill");
+      if (!pill) return;
+      if (!isFirebaseConfigured()) {
+        pill.textContent = "○ Local Cache Mode";
+        pill.classList.remove("is-live");
+      } else if (isLive) {
+        pill.textContent = "● Live Sync";
+        pill.classList.add("is-live");
+      } else {
+        pill.textContent = "○ Connecting...";
+        pill.classList.remove("is-live");
+      }
+    }
+
+    function updateTopbarAuthBtn() {
+      const btn = document.getElementById("btnAdminAuth");
+      if (!btn) return;
+      if (!isFirebaseConfigured()) {
+        btn.textContent = "Connect Firebase to enable Admin Login";
+        btn.classList.remove("btn-danger");
+        btn.classList.add("btn-outline");
+      } else if (currentUser) {
+        btn.textContent = "Logout";
+        btn.classList.remove("btn-gold", "btn-outline");
+        btn.classList.add("btn-danger");
+      } else {
+        btn.textContent = "Admin Login";
+        btn.classList.remove("btn-danger", "btn-outline");
+        btn.classList.add("btn-gold");
+      }
+    }
+
+    function getStatusMeta(status) {
+      switch (status) {
+        case "completed":
+        case "paid":
+          return { label: "✓ PAID OUT - DONE", cls: "badge-completed", cardCls: "is-completed" };
+        case "current":
+          return { label: "★ CURRENT MONTH", cls: "badge-current", cardCls: "is-current" };
+        case "pending":
+          return { label: "⏳ PENDING", cls: "badge-pending", cardCls: "" };
+        case "upcoming":
+        default:
+          return { label: "UPCOMING", cls: "badge-upcoming", cardCls: "" };
+      }
+    }
+
+    function computeCyclePaidProgress() {
+      let paidAmount = 0;
+      let paidMonths = 0;
+      const totalTarget = Number(state.settings.totalPaidOut) ||
+        MONTH_IDS.reduce((sum, id) => sum + (Number(state.months[id].pot) || 0), 0);
+
+      MONTH_IDS.forEach((id) => {
+        const m = state.months[id];
+        if (m.status === "completed" || m.status === "paid") {
+          paidMonths += 1;
+          paidAmount += Number(m.pot) || 0;
+        }
+      });
+
+      const pct = totalTarget > 0 ? Math.min(100, Math.round((paidAmount / totalTarget) * 100)) : 0;
+      return { paidAmount, paidMonths, totalTarget, pct };
+    }
+
+    function formatThrough(throughStr) {
+      const t = String(throughStr || "").trim();
+      if (!t) return "";
+      return /^through\b/i.test(t) ? t : "through " + t;
+    }
+
+    function formatSection1Line(m) {
+      const amt = formatK(m.payAmount);
+      if (m.isRemainingStyle) {
+        return `${m.name} — ${amt} ✅`;
+      }
+      const throughPart = formatThrough(m.through);
+      if (m.paidTo === "Own Contribution") {
+        return `${m.name} — ${amt} (${throughPart ? "Own Contribution " + throughPart : "Own Contribution"}) ✅`;
+      }
+      return `${m.name} — ${amt} (Paid to ${m.paidTo}${throughPart ? " " + throughPart : ""}) ✅`;
+    }
+
+    function computeMonthReport(monthId) {
+      const monthObj = state.months[monthId];
+      const members = Array.isArray(monthObj.members) ? monthObj.members : [];
+      const paidList = members.filter((m) => m.paid);
+      const unpaidList = members.filter((m) => !m.paid);
+
+      const totalMembers = members.length;
+      const paidCount = paidList.length;
+      const unpaidCount = unpaidList.length;
+
+      const totalExpected = members.reduce((sum, m) => sum + (Number(m.payAmount) || 0), 0) || (Number(monthObj.pot) || 0);
+      const totalReceived = paidList.reduce((sum, m) => sum + (Number(m.payAmount) || 0), 0);
+      const totalOutstanding = Math.max(0, totalExpected - totalReceived);
+      const pct = totalExpected > 0 ? Math.min(100, Math.round((totalReceived / totalExpected) * 100)) : 0;
+
+      const beneficiaries = members.filter((m) => m.isBeneficiary);
+      let totalBeneficiariesUnpaid = 0;
+
+      const beneficiaryDetails = beneficiaries.map((ben) => {
+        const allocation = Number(ben.receiveAmount) || 0;
+        const parts = [`Allocation: ${formatK(allocation)}`];
+        let benReceived = 0;
+
+        const ownRec = paidList.find((m) => m.name === ben.name && (m.paidTo === "Own Contribution" || m.paidTo === ben.name));
+        if (ownRec) {
+          const val = Number(ownRec.payAmount) || 0;
+          benReceived += val;
+          parts.push(`Own Contribution: ${formatK(val)}`);
+        }
+
+        paidList.forEach((m) => {
+          if (m.name !== ben.name && m.paidTo === ben.name) {
+            const val = Number(m.payAmount) || 0;
+            benReceived += val;
+            if (m.isRemainingStyle) {
+              parts.push(`Remaining contribution from ${m.name}: ${formatK(val)}`);
+            } else {
+              parts.push(`Received from ${m.name}: ${formatK(val)}`);
+            }
+          }
+        });
+
+        const remaining = Math.max(0, allocation - benReceived);
+        totalBeneficiariesUnpaid += remaining;
+
+        const isPreFilledNovNazombe = monthId === "november" && ben.name === "Nazombe" && benReceived === 500000 &&
+          allocation === 500000 && paidList.filter((m) => m.paidTo === "Nazombe").length === 4;
+
+        let lineText = "";
+        if (isPreFilledNovNazombe) {
+          lineText = `Allocation: ${formatK(allocation)} / Total received: ${formatK(benReceived)} ✅ / Remaining to receive: ${formatK(remaining)}`;
+        } else {
+          parts.push(`Total received: ${formatK(benReceived)}${remaining === 0 && benReceived > 0 ? " ✅" : ""}`);
+          parts.push(`Remaining to receive: ${formatK(remaining)}`);
+          lineText = parts.join(" / ");
+        }
+
+        return {
+          name: ben.name.toUpperCase(),
+          allocation,
+          benReceived,
+          remaining,
+          lineText
+        };
+      });
+
+      const monthPureName = MONTH_META[monthId].label.replace(/\s+\d{4}$/, "");
+      let completionBadge = "";
+      let statusText = "";
+
+      if (pct >= 100 && unpaidCount === 0 && totalMembers > 0) {
+        completionBadge = "100% COMPLETED";
+        statusText = `All ${monthPureName} contributions have been received in full. ✅`;
+      } else if (paidCount === 0) {
+        completionBadge = "0% / NOT STARTED";
+        statusText = `No ${monthPureName} contributions have been recorded yet.`;
+      } else {
+        completionBadge = `${pct}% IN PROGRESS`;
+        statusText = `${paidCount} of ${totalMembers} members have contributed (${formatK(totalReceived)} of ${formatK(totalExpected)}).`;
+      }
+
+      return {
+        reportTitle: `${monthPureName.toUpperCase()} CHIPEREGANO – FINAL PAYMENT SUMMARY`,
+        monthPureName,
+        beneficiaries,
+        paidList,
+        unpaidList,
+        beneficiaryDetails,
+        totalMembers,
+        paidCount,
+        unpaidCount,
+        totalExpected,
+        totalReceived,
+        totalOutstanding,
+        totalBeneficiariesUnpaid,
+        pct,
+        completionBadge,
+        statusText
+      };
+    }
+
+    function buildPlainTextReport(monthId) {
+      const rep = computeMonthReport(monthId);
+      const lines = [
+        rep.reportTitle,
+        "",
+        "1. MEMBERS WHO HAVE PAID AND WHOM THEY PAID"
+      ];
+
+      if (rep.paidList.length === 0) {
+        lines.push("None yet.");
+      } else {
+        rep.paidList.forEach((m) => lines.push("- " + formatSection1Line(m)));
+      }
+
+      lines.push("", "2. BENEFICIARIES' REMAINING BALANCES");
+      rep.beneficiaryDetails.forEach((b) => {
+        lines.push(b.name);
+        lines.push(b.lineText);
+      });
+
+      lines.push("", "3. MEMBERS YET TO CONTRIBUTE");
+      if (rep.unpaidList.length === 0) {
+        lines.push(`None. All ${rep.totalMembers} members have contributed. ✅`);
+      } else {
+        rep.unpaidList.forEach((m) => lines.push(`- ${m.name} — ${formatK(m.payAmount)}`));
+      }
+
+      lines.push(
+        "",
+        "4. OVERALL SUMMARY",
+        `Total members: ${rep.totalMembers} / Members who have paid: ${rep.paidCount} / Members yet to contribute: ${rep.unpaidCount} / Total expected: ${formatK(rep.totalExpected)} / Total received: ${formatK(rep.totalReceived)} / Total outstanding: ${formatK(rep.totalOutstanding)} / Beneficiaries' total unpaid balance: ${formatK(rep.totalBeneficiariesUnpaid)} / Progress: ${rep.pct}% / ${rep.completionBadge} / Status: ${rep.statusText}`
+      );
+
+      return lines.join("\n");
+    }
+
+    function renderLogoSvg() {
+      const nodes = [];
+      const cx = 100, cy = 100, r = 64;
+      for (let i = 0; i < 10; i++) {
+        const angle = (-90 + i * 36) * (Math.PI / 180);
+        const x = (cx + r * Math.cos(angle)).toFixed(1);
+        const y = (cy + r * Math.sin(angle)).toFixed(1);
+        const fill = i % 2 === 0 ? "#F2B705" : "#22B573";
+        nodes.push(`<circle cx="${x}" cy="${y}" r="14.5" fill="${fill}" stroke="#FFFFFF" stroke-width="2.2" />`);
+      }
+
+      return `
+        <svg class="logo-emblem" viewBox="0 0 200 200" aria-hidden="true">
+          <circle cx="100" cy="100" r="64" fill="none" stroke="#E9A93B" stroke-width="2" />
+          ${nodes.join("")}
+          <circle cx="100" cy="100" r="34" fill="#F2B705" stroke="#FFFFFF" stroke-width="3" />
+          <text x="100" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="44" fill="#0A2A5E">K</text>
+        </svg>
+      `;
+    }
+
+    function getPaidToOptionsForMonth(monthObj) {
+      const names = new Set(["Own Contribution", ...DEFAULT_MEMBER_NAMES]);
+      (monthObj.members || []).forEach((m) => {
+        if (m.name && m.name.trim()) names.add(m.name.trim());
+      });
+      return Array.from(names);
+    }
+
+    function renderReportView(monthId) {
+      const rep = computeMonthReport(monthId);
+      const isAdmin = Boolean(currentUser);
+      let html = "";
+
+      if (isAdmin) {
+        html += `
+          <section class="admin-bar">
+            <div class="admin-bar-top">
+              <span class="admin-badge">⚙ Admin: ${escapeHtml(currentUser.email || "Signed In")}</span>
+              <div class="admin-controls-row">
+                <button type="button" class="btn btn-gold btn-sm" id="btnReportEditAdmin">Edit Contributions</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btnBackHomeTop">← Home Page</button>
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      html += `
+        <div class="report-nav">
+          <button type="button" class="btn btn-outline btn-sm" id="btnBackHome">← Back to Home</button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-gold btn-sm" id="btnCopyReport">Copy Report</button>
+            <button type="button" class="btn btn-teal btn-sm" id="btnShareReport">Share Report</button>
+          </div>
+        </div>
+
+        <div class="month-tabs" role="tablist" aria-label="Switch Month Report">
+          ${MONTH_IDS.map((id) => `
+            <button type="button" class="month-tab ${id === monthId ? "active" : ""}" data-open-report="${id}">
+              ${MONTH_META[id].shortName} (${computeMonthReport(id).pct}%)
+            </button>
+          `).join("")}
+        </div>
+
+        <article class="report-card">
+          <h1 class="report-header-title">${escapeHtml(rep.reportTitle)}</h1>
+
+          <section class="report-section">
+            <h2 class="report-section-title">1. MEMBERS WHO HAVE PAID AND WHOM THEY PAID</h2>
+            ${rep.paidList.length === 0
+              ? `<div style="color:var(--text-muted); font-size:0.92rem;">No contributions recorded yet.</div>`
+              : `<ul class="report-list">
+                  ${rep.paidList.map((m) => `<li>${escapeHtml(formatSection1Line(m))}</li>`).join("")}
+                </ul>`
+            }
+          </section>
+
+          <section class="report-section">
+            <h2 class="report-section-title">2. BENEFICIARIES' REMAINING BALANCES</h2>
+            ${rep.beneficiaryDetails.map((b) => `
+              <div class="beneficiary-block">
+                <div class="beneficiary-name">${escapeHtml(b.name)}</div>
+                <div class="beneficiary-line">${escapeHtml(b.lineText)}</div>
+              </div>
+            `).join("")}
+          </section>
+
+          <section class="report-section">
+            <h2 class="report-section-title">3. MEMBERS YET TO CONTRIBUTE</h2>
+            ${rep.unpaidList.length === 0
+              ? `<div style="color:#7CF2B9; font-weight:700; font-size:0.95rem;">None. All ${rep.totalMembers} members have contributed. ✅</div>`
+              : `<ul class="report-list is-unpaid">
+                  ${rep.unpaidList.map((m) => `<li>${escapeHtml(m.name)} — ${formatK(m.payAmount)}</li>`).join("")}
+                </ul>`
+            }
+          </section>
+
+          <section class="report-section">
+            <h2 class="report-section-title">4. OVERALL SUMMARY</h2>
+            <div class="overall-summary-line">
+              <strong>Total members:</strong> ${rep.totalMembers} /
+              <strong>Members who have paid:</strong> ${rep.paidCount} /
+              <strong>Members yet to contribute:</strong> ${rep.unpaidCount} /
+              <strong>Total expected:</strong> ${formatK(rep.totalExpected)} /
+              <strong>Total received:</strong> ${formatK(rep.totalReceived)} /
+              <strong>Total outstanding:</strong> ${formatK(rep.totalOutstanding)} /
+              <strong>Beneficiaries' total unpaid balance:</strong> ${formatK(rep.totalBeneficiariesUnpaid)} /
+              <strong>Progress:</strong> ${rep.pct}% /
+              <strong>${escapeHtml(rep.completionBadge)}</strong> /
+              <strong>Status:</strong> ${escapeHtml(rep.statusText)}
+            </div>
+            <div class="report-progress-wrap">
+              <div class="progress-track">
+                <div class="progress-fill" style="width:${rep.pct}%"></div>
+              </div>
+            </div>
+          </section>
+        </article>
+      `;
+
+      return html;
+    }
+
+    function render() {
+      updateTopbarAuthBtn();
+      const root = document.getElementById("appRoot");
+
+      if (activeReportMonthId && state.months[activeReportMonthId]) {
+        root.innerHTML = renderReportView(activeReportMonthId);
+        bindDynamicEvents();
+        return;
+      }
+      activeReportMonthId = null;
+
+      const isAdmin = Boolean(currentUser);
+      const editingMode = isAdmin && !previewPublic;
+      const s = state.settings;
+      const progress = computeCyclePaidProgress();
+
+      let html = "";
+
+      if (isAdmin) {
+        html += `
+          <section class="admin-bar">
+            <div class="admin-bar-top">
+              <span class="admin-badge">
+                ${previewPublic ? "👁 Previewing Member View" : `⚙ Admin Mode (${escapeHtml(currentUser.email || "Firebase Auth")})`}
+              </span>
+              <div class="admin-controls-row">
+                <button type="button" class="btn btn-teal btn-sm" id="btnTogglePreview">
+                  ${previewPublic ? "Back to Admin Panel" : "Preview Member View"}
+                </button>
+                <button type="button" class="btn btn-gold btn-sm" id="btnAdminSaveAll">Save All to Firestore</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btnAdminReset">Reset Defaults</button>
+                <button type="button" class="btn btn-danger btn-sm" id="btnAdminLogoutBar">Logout</button>
+              </div>
+            </div>
+            <div style="font-size:0.8rem; color:var(--text-muted);">
+              Click <strong>Save All to Firestore</strong> (or Save Month) to broadcast updates live to every member's phone instantly.
+            </div>
+          </section>
+        `;
+      }
+
+      // Poster Logo Header (Home Page)
+      html += `
+        <section class="hero-wrapper">
+          <div class="logo-circle-card">
+            <div class="logo-title">${escapeHtml(s.groupName)}</div>
+            <div class="logo-subtitle">${escapeHtml(s.groupSub)}</div>
+            ${renderLogoSvg()}
+            <div class="logo-period-pill">${escapeHtml(s.periodLabel)}</div>
+            <div class="logo-slogan">${escapeHtml(s.slogan)}</div>
+          </div>
+        </section>
+      `;
+
+      // Admin Settings Panel
+      if (editingMode) {
+        html += `
+          <section class="admin-panel">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+              <h3 style="margin-bottom:0;">Edit Group Settings & Announcement</h3>
+              <button type="button" class="btn btn-gold btn-sm" id="btnSaveSettings">Save Settings to Cloud</button>
+            </div>
+            <div class="form-grid form-grid-4" style="margin-bottom:12px;">
+              <div class="field">
+                <label>Total Members</label>
+                <input type="number" class="input" data-setting-num="totalMembers" value="${Number(s.totalMembers) || 10}" />
+              </div>
+              <div class="field">
+                <label>Duration</label>
+                <input class="input" data-setting="duration" value="${escapeHtml(s.duration)}" />
+              </div>
+              <div class="field">
+                <label>Monthly Collection (K)</label>
+                <input type="number" class="input" data-setting-num="monthlyCollection" value="${Number(s.monthlyCollection) || 0}" />
+              </div>
+              <div class="field">
+                <label>Total Paid Out Target (K)</label>
+                <input type="number" class="input" data-setting-num="totalPaidOut" value="${Number(s.totalPaidOut) || 0}" />
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label>Due Date Rule</label>
+                <input class="input" data-setting="dueDateRule" value="${escapeHtml(s.dueDateRule)}" />
+              </div>
+              <div class="field">
+                <label>Announcement for Members (leave blank to hide)</label>
+                <textarea class="textarea" data-setting="announcement" placeholder="e.g. January contributions due soon...">${escapeHtml(s.announcement)}</textarea>
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      // Member Announcement
+      if (s.announcement && s.announcement.trim() !== "") {
+        html += `
+          <section class="announcement-banner">
+            <div class="notice-icon">📢</div>
+            <div>
+              <div class="notice-title">Group Announcement</div>
+              <div class="notice-text">${escapeHtml(s.announcement)}</div>
+            </div>
+          </section>
+        `;
+      }
+
+      // Due Date Rule Banner
+      html += `
+        <section class="notice-banner">
+          <div class="notice-icon">📅</div>
+          <div>
+            <div class="notice-title">Monthly Contribution Rule</div>
+            <div class="notice-text">${escapeHtml(s.dueDateRule)}</div>
+          </div>
+        </section>
+      `;
+
+      // Summary Cards
+      html += `
+        <section class="summary-grid" aria-label="Contribution summary">
+          <div class="summary-card">
+            <div class="summary-label">Members</div>
+            <div class="summary-value">${escapeHtml(s.totalMembers)}</div>
+            <div class="summary-sub">Active contributors</div>
+          </div>
+          <div class="summary-card">
+            <div class="summary-label">Duration</div>
+            <div class="summary-value">${escapeHtml(s.duration)}</div>
+            <div class="summary-sub">${escapeHtml(s.fullPeriodText)}</div>
+          </div>
+          <div class="summary-card">
+            <div class="summary-label">Monthly Collection</div>
+            <div class="summary-value">${formatK(s.monthlyCollection)}</div>
+            <div class="summary-sub">Monthly pot total</div>
+          </div>
+          <div class="summary-card">
+            <div class="summary-label">Total Cycle Payout</div>
+            <div class="summary-value">${formatK(s.totalPaidOut)}</div>
+            <div class="summary-sub">Full 5-month payout</div>
+          </div>
+        </section>
+      `;
+
+      // Cycle Progress Card
+      html += `
+        <section class="progress-card">
+          <div class="progress-top">
+            <div class="progress-title">Payout Progress So Far</div>
+            <div class="progress-stats">${formatK(progress.paidAmount)} / ${formatK(progress.totalTarget)} (${progress.pct}%)</div>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:${progress.pct}%"></div>
+          </div>
+          <div class="progress-meta">
+            <span>${progress.paidMonths} of ${MONTH_IDS.length} months paid out</span>
+            <span>Remaining: ${formatK(Math.max(0, progress.totalTarget - progress.paidAmount))}</span>
+          </div>
+        </section>
+      `;
+
+      // Schedule Heading
+      html += `
+        <div class="section-heading">
+          <h2>Payout Schedule</h2>
+          <span>Tap any month to view full Monthly Report</span>
+        </div>
+      `;
+
+      // Monthly Schedule Cards
+      html += `<section class="schedule-list">`;
+      MONTH_IDS.forEach((monthId) => {
+        const monthObj = state.months[monthId];
+        const meta = getStatusMeta(monthObj.status);
+        const rep = computeMonthReport(monthId);
+        const paidToOptions = getPaidToOptionsForMonth(monthObj);
+
+        html += `
+          <article class="month-card ${meta.cardCls} ${!editingMode ? "is-clickable" : ""}" ${!editingMode ? `data-open-report="${monthId}"` : ""}>
+            <div class="month-header">
+              <div class="month-title-group">
+                <div class="month-tag">${escapeHtml(MONTH_META[monthId].shortName)}</div>
+                <div>
+                  <div class="month-name">${escapeHtml(MONTH_META[monthId].label)}</div>
+                  <div class="month-pot">Pot ${formatK(monthObj.pot)}</div>
+                </div>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span class="status-badge ${meta.cls}">${meta.label}</span>
+                ${editingMode && monthObj.status !== "completed" ? `
+                  <button type="button" class="btn btn-teal btn-sm" data-mark-completed="${monthId}">✓ Mark Completed</button>
+                ` : ""}
+                <button type="button" class="btn btn-outline btn-sm" data-open-report="${monthId}">View Report →</button>
+              </div>
+            </div>
+        `;
+
+        if (!editingMode) {
+          // Public / Member Read-Only View
+          html += `<div class="members-grid">`;
+          rep.beneficiaries.forEach((ben) => {
+            html += `
+              <div class="member-box">
+                <div class="member-left">
+                  <div class="member-name">${escapeHtml(ben.name)}</div>
+                  <div class="member-pays">Pays ${formatK(ben.payAmount)} monthly</div>
+                </div>
+                <div class="member-right">
+                  <div class="receives-label">Receives</div>
+                  <div class="receives-amount">${formatK(ben.receiveAmount)}</div>
+                </div>
+              </div>
+            `;
+          });
+          html += `</div>`;
+          html += `
+            <div class="month-card-footer">
+              <span>Collection: <strong>${rep.paidCount}/${rep.totalMembers} paid (${rep.pct}%)</strong></span>
+              <span style="color:var(--gold); font-weight:700;">Tap to open ${escapeHtml(rep.monthPureName)} Report →</span>
+            </div>
+          `;
+        } else {
+          // Admin Edit Mode for this Month
+          html += `
+            <div class="month-admin-bar">
+              <div class="field">
+                <label>Pot Amount (K)</label>
+                <input type="number" class="input" data-m-pot="${monthId}" value="${Number(monthObj.pot) || 0}" />
+              </div>
+              <div class="field">
+                <label>Month Status</label>
+                <select class="select" data-m-status="${monthId}">
+                  <option value="completed" ${monthObj.status === "completed" ? "selected" : ""}>Completed (Paid Out)</option>
+                  <option value="current" ${monthObj.status === "current" ? "selected" : ""}>Current Month</option>
+                  <option value="pending" ${monthObj.status === "pending" ? "selected" : ""}>Pending</option>
+                  <option value="upcoming" ${monthObj.status === "upcoming" ? "selected" : ""}>Upcoming</option>
+                </select>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-gold btn-sm" data-save-month="${monthId}">Save ${MONTH_META[monthId].shortName}</button>
+              </div>
+            </div>
+
+            <div class="contrib-admin-box">
+              <div class="contrib-admin-title">
+                <span>Members & Contributions (${rep.paidCount}/${rep.totalMembers} Paid &bull; ${rep.pct}%)</span>
+                <span>Received: ${formatK(rep.totalReceived)}</span>
+              </div>
+              ${(monthObj.members || []).map((mem, idx) => `
+                <div class="contrib-row ${mem.paid ? "is-paid" : ""}">
+                  <label class="contrib-check-label">
+                    <input type="checkbox" data-mem-paid="${monthId}:${idx}" ${mem.paid ? "checked" : ""} />
+                    <span>${escapeHtml(mem.name)} <small style="color:var(--text-muted); font-weight:600;">(${mem.paid ? "Paid" : "Not Paid"})</small></span>
+                  </label>
+                  <div class="field">
+                    <label>Name</label>
+                    <input class="input" data-mem-field="name" data-mem-pos="${monthId}:${idx}" value="${escapeHtml(mem.name)}" />
+                  </div>
+                  <div class="field">
+                    <label>Paid To</label>
+                    <select class="select" data-mem-field="paidTo" data-mem-pos="${monthId}:${idx}">
+                      ${paidToOptions.map((opt) => `
+                        <option value="${escapeHtml(opt)}" ${mem.paidTo === opt ? "selected" : ""}>${escapeHtml(opt)}</option>
+                      `).join("")}
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>Through</label>
+                    <input class="input" data-mem-field="through" data-mem-pos="${monthId}:${idx}" value="${escapeHtml(mem.through || "")}" placeholder="e.g. through Taimu" />
+                  </div>
+                  <div class="field">
+                    <label>Amount (K)</label>
+                    <input type="number" class="input" data-mem-num="payAmount" data-mem-pos="${monthId}:${idx}" value="${Number(mem.payAmount) || 0}" />
+                  </div>
+                  <div class="field">
+                    <label style="display:flex; align-items:center; gap:5px;">
+                      <input type="checkbox" data-mem-ben="${monthId}:${idx}" ${mem.isBeneficiary ? "checked" : ""} />
+                      <span>Beneficiary Alloc (K)</span>
+                    </label>
+                    <input type="number" class="input" data-mem-num="receiveAmount" data-mem-pos="${monthId}:${idx}" value="${Number(mem.receiveAmount) || 0}" ${mem.isBeneficiary ? "" : "disabled"} />
+                  </div>
+                  <div>
+                    <button type="button" class="btn btn-danger btn-sm" data-del-member="${monthId}:${idx}" style="width:100%;">Delete</button>
+                  </div>
+                </div>
+              `).join("")}
+              <button type="button" class="btn btn-outline btn-sm" data-add-member="${monthId}">+ Add Member to ${MONTH_META[monthId].shortName}</button>
+            </div>
+          `;
+        }
+
+        html += `</article>`;
+      });
+      html += `</section>`;
+
+      if (s.specialArrangement && s.specialArrangement.trim() !== "") {
+        html += `
+          <section class="special-banner">
+            <strong>Note:</strong> ${escapeHtml(s.specialArrangement)}
+          </section>
+        `;
+      }
+
+      html += `
+        <footer class="footer">
+          <div>${escapeHtml(s.groupName)} ${escapeHtml(s.groupSub)} &bull; ${escapeHtml(s.periodLabel)}</div>
+          <div style="margin-top:4px; color:var(--gold); font-style:italic;">"${escapeHtml(s.slogan)}"</div>
+        </footer>
+      `;
+
+      root.innerHTML = html;
+      bindDynamicEvents();
+    }
+
+    async function copyOrShareText(text, useNativeShare) {
+      if (useNativeShare && navigator.share) {
+        try {
+          await navigator.share({ title: `${state.settings.groupName} ${state.settings.groupSub}`, text });
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("Report copied! Ready to paste in WhatsApp.");
+      } catch (err) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast("Report copied to clipboard!");
+      }
+    }
+
+    function bindDynamicEvents() {
+      const root = document.getElementById("appRoot");
+
+      root.querySelectorAll("[data-open-report]").forEach((el) => {
+        el.onclick = (e) => {
+          e.stopPropagation();
+          activeReportMonthId = el.getAttribute("data-open-report");
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+      });
+
+      const backHome = () => {
+        activeReportMonthId = null;
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+
+      const btnBackHome = document.getElementById("btnBackHome");
+      if (btnBackHome) btnBackHome.onclick = backHome;
+      const btnBackHomeTop = document.getElementById("btnBackHomeTop");
+      if (btnBackHomeTop) btnBackHomeTop.onclick = backHome;
+
+      const btnReportEditAdmin = document.getElementById("btnReportEditAdmin");
+      if (btnReportEditAdmin) {
+        btnReportEditAdmin.onclick = () => {
+          activeReportMonthId = null;
+          previewPublic = false;
+          render();
+        };
+      }
+
+      const btnCopyReport = document.getElementById("btnCopyReport");
+      if (btnCopyReport) {
+        btnCopyReport.onclick = () => copyOrShareText(buildPlainTextReport(activeReportMonthId), false);
+      }
+
+      const btnShareReport = document.getElementById("btnShareReport");
+      if (btnShareReport) {
+        btnShareReport.onclick = () => copyOrShareText(buildPlainTextReport(activeReportMonthId), true);
+      }
+
+      // Admin bar controls
+      const btnTogglePreview = document.getElementById("btnTogglePreview");
+      if (btnTogglePreview) {
+        btnTogglePreview.onclick = () => {
+          previewPublic = !previewPublic;
+          render();
+        };
+      }
+
+      const btnAdminSaveAll = document.getElementById("btnAdminSaveAll");
+      if (btnAdminSaveAll) btnAdminSaveAll.onclick = () => saveAllToFirestore(null);
+
+      const btnSaveSettings = document.getElementById("btnSaveSettings");
+      if (btnSaveSettings) btnSaveSettings.onclick = () => saveAllToFirestore(null);
+
+      const btnAdminReset = document.getElementById("btnAdminReset");
+      if (btnAdminReset) {
+        btnAdminReset.onclick = async () => {
+          if (confirm("Reset all months and settings to original defaults and sync to Firestore?")) {
+            state = { settings: clone(DEFAULT_SETTINGS), months: clone(DEFAULT_MONTHS) };
+            await saveAllToFirestore(null);
+            render();
+          }
+        };
+      }
+
+      const btnAdminLogoutBar = document.getElementById("btnAdminLogoutBar");
+      if (btnAdminLogoutBar) btnAdminLogoutBar.onclick = logoutAdmin;
+
+      // Settings inputs
+      root.querySelectorAll("[data-setting]").forEach((el) => {
+        el.oninput = (e) => {
+          state.settings[e.target.getAttribute("data-setting")] = e.target.value;
+          saveLocalCache();
+        };
+      });
+
+      root.querySelectorAll("[data-setting-num]").forEach((el) => {
+        el.oninput = (e) => {
+          state.settings[e.target.getAttribute("data-setting-num")] = Number(e.target.value) || 0;
+          saveLocalCache();
+        };
+      });
+
+      // Month pot & status
+      root.querySelectorAll("[data-m-pot]").forEach((el) => {
+        el.oninput = (e) => {
+          const id = e.target.getAttribute("data-m-pot");
+          state.months[id].pot = Number(e.target.value) || 0;
+          saveLocalCache();
+        };
+      });
+
+      root.querySelectorAll("[data-m-status]").forEach((el) => {
+        el.onchange = (e) => {
+          const id = e.target.getAttribute("data-m-status");
+          updateMonthStatusFirestore(id, e.target.value);
+        };
+      });
+
+      root.querySelectorAll("[data-mark-completed]").forEach((btn) => {
+        btn.onclick = () => {
+          const id = btn.getAttribute("data-mark-completed");
+          updateMonthStatusFirestore(id, "completed");
+        };
+      });
+
+      root.querySelectorAll("[data-save-month]").forEach((btn) => {
+        btn.onclick = () => {
+          const id = btn.getAttribute("data-save-month");
+          saveAllToFirestore(id);
+        };
+      });
+
+      // Member rows
+      root.querySelectorAll("[data-mem-paid]").forEach((chk) => {
+        chk.onchange = (e) => {
+          const [id, idx] = e.target.getAttribute("data-mem-paid").split(":");
+          const mem = state.months[id].members[Number(idx)];
+          mem.paid = e.target.checked;
+          mem.isRemainingStyle = false;
+          saveLocalCache();
+          render();
+        };
+      });
+
+      root.querySelectorAll("[data-mem-ben]").forEach((chk) => {
+        chk.onchange = (e) => {
+          const [id, idx] = e.target.getAttribute("data-mem-ben").split(":");
+          const mem = state.months[id].members[Number(idx)];
+          mem.isBeneficiary = e.target.checked;
+          if (!mem.isBeneficiary) mem.receiveAmount = 0;
+          else if (!mem.receiveAmount) mem.receiveAmount = 500000;
+          saveLocalCache();
+          render();
+        };
+      });
+
+      root.querySelectorAll("[data-mem-field]").forEach((el) => {
+        const handler = (e) => {
+          const [id, idx] = e.target.getAttribute("data-mem-pos").split(":");
+          const field = e.target.getAttribute("data-mem-field");
+          const mem = state.months[id].members[Number(idx)];
+          mem[field] = e.target.value;
+          mem.isRemainingStyle = false;
+          saveLocalCache();
+        };
+        el.oninput = handler;
+        el.onchange = handler;
+      });
+
+      root.querySelectorAll("[data-mem-num]").forEach((el) => {
+        el.oninput = (e) => {
+          const [id, idx] = e.target.getAttribute("data-mem-pos").split(":");
+          const field = e.target.getAttribute("data-mem-num");
+          const mem = state.months[id].members[Number(idx)];
+          mem[field] = Number(e.target.value) || 0;
+          mem.isRemainingStyle = false;
+          saveLocalCache();
+        };
+      });
+
+      root.querySelectorAll("[data-add-member]").forEach((btn) => {
+        btn.onclick = () => {
+          const id = btn.getAttribute("data-add-member");
+          state.months[id].members.push({
+            name: "New Member",
+            payAmount: 100000,
+            receiveAmount: 0,
+            paid: false,
+            paidTo: "Own Contribution",
+            through: "",
+            isBeneficiary: false
+          });
+          saveLocalCache();
+          render();
+          showToast("Member added. Click Save to sync to Firestore.");
+        };
+      });
+
+      root.querySelectorAll("[data-del-member]").forEach((btn) => {
+        btn.onclick = () => {
+          const [id, idxStr] = btn.getAttribute("data-del-member").split(":");
+          const idx = Number(idxStr);
+          const name = state.months[id].members[idx].name;
+          if (confirm(`Delete ${name} from ${MONTH_META[id].label}?`)) {
+            state.months[id].members.splice(idx, 1);
+            saveLocalCache();
+            render();
+            showToast(`${name} removed. Click Save to sync to Firestore.`);
+          }
+        };
+      });
+    }
+
+    // Firebase Auth Modal Handlers
+    const authModal = document.getElementById("authModal");
+    const authEmail = document.getElementById("authEmail");
+    const authPassword = document.getElementById("authPassword");
+    const authError = document.getElementById("authError");
+    const btnAuthSubmit = document.getElementById("btnAuthSubmit");
+
+    function openAuthModal() {
+      authEmail.value = "";
+      authPassword.value = "";
+      authError.textContent = "";
+      authModal.classList.add("open");
+      setTimeout(() => authEmail.focus(), 80);
+    }
+
+    function closeAuthModal() {
+      authModal.classList.remove("open");
+    }
+
+    async function submitAuthLogin() {
+      if (!firebaseReady) {
+        authError.textContent = "Firebase is not connected yet.";
+        return;
+      }
+      const email = authEmail.value.trim();
+      const pass = authPassword.value;
+      if (!email || !pass) {
+        authError.textContent = "Enter both email and password.";
+        return;
+      }
+
+      btnAuthSubmit.disabled = true;
+      btnAuthSubmit.textContent = "Signing in...";
+      authError.textContent = "";
+
+      try {
+        await fbFns.signInWithEmailAndPassword(fbAuth, email, pass);
+        closeAuthModal();
+        showToast("Admin signed in!");
+      } catch (err) {
+        authError.textContent = err.message || "Invalid email or password.";
+      } finally {
+        btnAuthSubmit.disabled = false;
+        btnAuthSubmit.textContent = "Sign In";
+      }
+    }
+
+    async function logoutAdmin() {
+      if (firebaseReady && fbAuth) {
+        await fbFns.signOut(fbAuth);
+      }
+      currentUser = null;
+      previewPublic = false;
+      render();
+      showToast("Logged out to Member View.");
+    }
+
+    document.getElementById("btnAdminAuth").onclick = () => {
+      if (!isFirebaseConfigured()) {
+        showToast("Paste your Firebase config at the top of the file to enable Admin Login.");
+        return;
+      }
+      if (!firebaseReady) {
+        showToast("Firebase SDK failed to load. Check internet connection.");
+        return;
+      }
+      if (currentUser) logoutAdmin();
+      else openAuthModal();
+    };
+
+    document.getElementById("btnAuthCancel").onclick = closeAuthModal;
+    btnAuthSubmit.onclick = submitAuthLogin;
+    authPassword.addEventListener("keydown", (e) => { if (e.key === "Enter") submitAuthLogin(); });
+    authModal.addEventListener("click", (e) => { if (e.target === authModal) closeAuthModal(); });
+
+    document.getElementById("brandHomeLink").onclick = () => {
+      activeReportMonthId = null;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    document.getElementById("btnPrint").onclick = () => window.print();
+
+    document.getElementById("btnShare").onclick = () => {
+      if (activeReportMonthId) {
+        copyOrShareText(buildPlainTextReport(activeReportMonthId), true);
+        return;
+      }
+
+      const s = state.settings;
+      const progress = computeCyclePaidProgress();
+      const lines = [
+        `*${s.groupName} ${s.groupSub}* (${s.periodLabel})`,
+        `_${s.slogan}_`,
+        ``,
+        `Members: ${s.totalMembers} | Monthly Pot: ${formatK(s.monthlyCollection)}`,
+        `Paid Out So Far: ${formatK(progress.paidAmount)} / ${formatK(progress.totalTarget)} (${progress.pct}%)`,
+        `Rule: ${s.dueDateRule}`,
+        ``
+      ];
+
+      MONTH_IDS.forEach((id) => {
+        const m = state.months[id];
+        const st = getStatusMeta(m.status).label;
+        const rep = computeMonthReport(id);
+        lines.push(`*${MONTH_META[id].shortName} (${MONTH_META[id].label})* - ${st} (${rep.pct}% collected)`);
+        rep.beneficiaries.forEach((ben) => {
+          lines.push(`  • ${ben.name}: Pays ${formatK(ben.payAmount)} | Receives ${formatK(ben.receiveAmount)}`);
+        });
+      });
+
+      if (s.specialArrangement) lines.push(``, s.specialArrangement);
+      copyOrShareText(lines.join("\n"), true);
+    };
+
+    // Render immediately from localStorage cache, then connect Firebase realtime listeners
+    render();
+    initFirebase();
+  </script>
+</body>
+</html>
